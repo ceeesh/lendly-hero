@@ -1,0 +1,1121 @@
+/* ============================================================
+   LENDLY — LOAN HERO + MULTISTEP APPLICATION (mobile-first)
+   Ported from the supplied design. Fonts fall back to the system
+   stack (Manrope / JetBrains Mono if installed by the client).
+   ============================================================ */
+.lendly {
+  --bg: #eef7f5;
+  --card: #ffffff;
+  --card-tint: #f5fbfa;
+
+  --ink: #003026;
+  --ink-2: #1a4538;
+  --ink-mute: #4f6f64;
+  --ink-soft: #7c9590;
+
+  --green: #15784d;
+  --green-bright: #1f8f5e;
+  --green-dim: #c5e2d9;
+  --gold: #dda71d;
+  --gold-soft: #f0d885;
+  --gold-deep: #b3851b;
+  --err: #cf4b34;
+
+  --field: #fbfdfc;
+  --field-border: rgba(12, 42, 28, 0.16);
+  --border: rgba(12, 42, 28, 0.08);
+  --border-strong: rgba(12, 42, 28, 0.14);
+  --shadow-sm: 0 1px 0 rgba(12, 42, 28, 0.04), 0 1px 2px rgba(12, 42, 28, 0.04);
+  --shadow-lg: 0 24px 70px -28px rgba(12, 42, 28, 0.3);
+
+  --r: 14px;
+  --r-lg: 22px;
+  --pill: 999px;
+  --container: 1180px;
+
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(120% 70% at 100% -10%, rgba(31, 143, 94, 0.12) 0%, transparent 45%),
+    radial-gradient(90% 60% at -10% 110%, rgba(221, 167, 29, 0.09) 0%, transparent 50%),
+    var(--bg);
+}
+
+.lendly *,
+.lendly *::before,
+.lendly *::after {
+  box-sizing: border-box;
+}
+.lendly a {
+  color: inherit;
+  text-decoration: none;
+}
+.lendly button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.lendly img,
+.lendly svg {
+  display: block;
+}
+
+/* ============================================================ SITE HEADER */
+.lendly .site {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(238, 247, 245, 0.85);
+  backdrop-filter: saturate(150%) blur(12px);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.lendly .site__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lendly .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.lendly .logo svg {
+  width: 26px;
+  height: 26px;
+}
+.lendly .logo .w {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.lendly .logo .w sup {
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.lendly .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: var(--pill);
+  min-height: 44px;
+  transition: transform 0.12s, background 0.12s;
+}
+.lendly .nav-cta:hover {
+  transform: translateY(-1px);
+  background: #04241c;
+}
+.lendly .nav-cta svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ============================================================ HERO LAYOUT */
+.lendly .hero {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+}
+.lendly .hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.lendly .hero__copy {
+  order: 1;
+}
+.lendly .hero__form {
+  order: 2;
+}
+.lendly .hero__social {
+  order: 3;
+}
+
+.lendly .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  background: rgba(21, 120, 77, 0.1);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: var(--pill);
+  margin-bottom: 14px;
+}
+.lendly .badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  position: relative;
+  flex-shrink: 0;
+}
+.lendly .badge .dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lendly .badge .dot::after {
+    animation: lh-pulse 1.8s ease-out infinite;
+  }
+}
+@keyframes lh-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.lendly .hero h1 {
+  font-size: clamp(29px, 7.6vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.lendly .hero h1 em {
+  font-style: normal;
+  color: var(--green);
+}
+.lendly .hero__lede {
+  font-size: clamp(15px, 4.2vw, 19px);
+  line-height: 1.5;
+  color: var(--ink-mute);
+  margin: 0;
+  max-width: 46ch;
+}
+
+.lendly .feats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+.lendly .feats .f {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  padding: 8px 14px;
+}
+.lendly .feats .f svg {
+  width: 14px;
+  height: 14px;
+  color: var(--green);
+}
+
+.lendly .proof {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lendly .proof .avs {
+  display: flex;
+}
+.lendly .proof .av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  margin-left: -10px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+}
+.lendly .proof .av:first-child {
+  margin-left: 0;
+}
+.lendly .proof .txt {
+  font-size: 13px;
+  color: var(--ink-mute);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.lendly .proof .txt b {
+  color: var(--ink);
+  font-weight: 800;
+}
+.lendly .proof .stars {
+  color: var(--gold);
+  display: inline-flex;
+  gap: 1px;
+  vertical-align: -2px;
+}
+.lendly .proof .stars svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ============================================================ WIZARD CARD */
+.lendly .wiz {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.lendly .wiz__head {
+  background: #0e4f3c;
+  color: #fff;
+  padding: 22px 22px 20px;
+  position: relative;
+}
+.lendly .wiz__head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.lendly .wiz__head .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fc0b4;
+}
+.lendly .ease {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.lendly .ease svg {
+  width: 13px;
+  height: 13px;
+  color: #7fd6ab;
+  flex-shrink: 0;
+}
+.lendly .wiz__head .title {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.lendly .encourage {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #cdeadd;
+  margin-bottom: 18px;
+}
+.lendly .encourage svg {
+  width: 14px;
+  height: 14px;
+  color: #7fd6ab;
+  flex-shrink: 0;
+}
+
+.lendly .stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.lendly .stepper .node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+}
+.lendly .stepper .node::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  z-index: 0;
+}
+.lendly .stepper .node:first-child::before {
+  display: none;
+}
+.lendly .stepper .node.done::before,
+.lendly .stepper .node.active::before {
+  background: #2bb37a;
+}
+.lendly .stepper .dot {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.14);
+  color: #cfe3da;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+}
+.lendly .stepper .node.active .dot {
+  background: #2bb37a;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(43, 179, 122, 0.22);
+}
+.lendly .stepper .node.done .dot {
+  background: #2bb37a;
+  color: #fff;
+}
+.lendly .stepper .dot svg {
+  width: 14px;
+  height: 14px;
+}
+.lendly .stepper .lab {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9fc0b4;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+.lendly .stepper .node.active .lab {
+  color: #fff;
+}
+.lendly .stepper .node.done .lab {
+  color: #cfe3da;
+}
+
+.lendly .wiz__body {
+  padding: 22px;
+}
+
+.lendly .ministrip {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--card-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.lendly .ministrip.show {
+  display: flex;
+}
+.lendly .ministrip .s {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.lendly .step {
+  display: none;
+}
+.lendly .step.active {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lendly .step.active.animate {
+    animation: lh-stepIn 0.34s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  }
+  .lendly .step.back.active.animate {
+    animation: lh-stepInBack 0.34s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  }
+}
+@keyframes lh-stepIn {
+  from {
+    transform: translateX(16px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes lh-stepInBack {
+  from {
+    transform: translateX(-16px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.lendly .grp {
+  display: grid;
+  gap: 14px;
+}
+
+.lendly .field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lendly .field > label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.lendly .req {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.lendly .control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--field);
+  border: 1.5px solid var(--field-border);
+  border-radius: var(--r);
+  transition: border-color 0.14s, box-shadow 0.14s, background 0.14s;
+  min-height: 52px;
+}
+.lendly .control:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(21, 120, 77, 0.1);
+  background: #fff;
+}
+.lendly .control.valid {
+  border-color: rgba(21, 120, 77, 0.45);
+}
+.lendly .control.invalid {
+  border-color: var(--err);
+  box-shadow: 0 0 0 4px rgba(207, 75, 52, 0.1);
+}
+.lendly .control input,
+.lendly .control select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 15px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  min-width: 0;
+}
+.lendly .control input::placeholder {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.lendly .control select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+}
+.lendly .control .suffix {
+  padding: 0 15px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+.lendly .control .chev {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--ink-mute);
+  pointer-events: none;
+}
+.lendly .control .flag {
+  display: grid;
+  place-items: center;
+  padding-left: 15px;
+  flex-shrink: 0;
+}
+.lendly .control .vchk {
+  width: 20px;
+  height: 20px;
+  margin-right: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.lendly .control .vchk svg {
+  width: 12px;
+  height: 12px;
+  color: #fff;
+}
+.lendly .control.valid .vchk {
+  opacity: 1;
+  background: var(--green);
+}
+.lendly .control.invalid .vchk {
+  opacity: 1;
+  background: var(--err);
+}
+.lendly .control.has-select .vchk {
+  position: absolute;
+  right: 40px;
+  margin-right: 0;
+}
+.lendly .fieldmsg {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--err);
+  margin-top: 7px;
+  display: none;
+  align-items: center;
+  gap: 5px;
+}
+.lendly .fieldmsg svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.lendly .field.show-msg .fieldmsg {
+  display: flex;
+}
+
+.lendly .securenote {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-mute);
+  margin-top: 8px;
+}
+.lendly .securenote svg {
+  width: 13px;
+  height: 13px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.lendly .slider-field {
+  background: var(--card-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 15px 16px;
+}
+.lendly .slider-field.combo .sl + .sl {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+.lendly .slider-field .top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+.lendly .slider-field .lab {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.lendly .slider-field .val {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.lendly .slider-field .val small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  margin-left: 3px;
+}
+.lendly input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  margin: 4px 0;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+  background-image: linear-gradient(
+    90deg,
+    var(--green),
+    var(--green) var(--p, 40%),
+    var(--border-strong) var(--p, 40%)
+  );
+}
+.lendly input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--green);
+  box-shadow: 0 2px 8px rgba(12, 42, 28, 0.28);
+  cursor: grab;
+}
+.lendly input[type='range']::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.06);
+}
+.lendly input[type='range']::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--green);
+  box-shadow: 0 2px 8px rgba(12, 42, 28, 0.28);
+  cursor: grab;
+}
+.lendly .slider-field .ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lendly .estimate {
+  background: #0e4f3c;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #cdeadd;
+  border-radius: var(--r);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lendly .est-mini {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 2px 2px 0;
+}
+.lendly .est-mini .k {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.lendly .est-mini .v {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.lendly .est-mini .v small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-mute);
+}
+.lendly .est-mini .sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.lendly .qcard > .q {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+.lendly .qcard > .q .req {
+  margin-left: 3px;
+}
+.lendly .seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.lendly .seg label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px;
+  min-height: 52px;
+  border-radius: var(--r);
+  cursor: pointer;
+  border: 1.5px solid var(--field-border);
+  background: var(--field);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+  transition: all 0.13s;
+  user-select: none;
+}
+.lendly .seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.lendly .seg label:active {
+  transform: scale(0.98);
+}
+.lendly .seg label .tick {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--field-border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.13s;
+}
+.lendly .seg label .tick svg {
+  width: 11px;
+  height: 11px;
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.13s;
+}
+.lendly .seg input:checked + label {
+  border-color: var(--green);
+  background: rgba(21, 120, 77, 0.08);
+  color: var(--ink);
+}
+.lendly .seg input:checked + label .tick {
+  background: var(--green);
+  border-color: var(--green);
+}
+.lendly .seg input:checked + label .tick svg {
+  opacity: 1;
+  transform: scale(1);
+}
+.lendly .seg.invalid label {
+  border-color: rgba(207, 75, 52, 0.55);
+}
+
+.lendly .terms {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--card-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px;
+}
+.lendly .terms input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--green);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.lendly .terms label {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+.lendly .terms label a {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lendly .terms.invalid {
+  border-color: rgba(207, 75, 52, 0.55);
+}
+
+.lendly .secbadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.lendly .secbadges .b {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--card-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  padding: 8px 13px;
+}
+.lendly .secbadges .b svg {
+  width: 14px;
+  height: 14px;
+  color: var(--green);
+}
+
+.lendly .wiz__foot {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.lendly .btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 16px 18px;
+  min-height: 52px;
+  border-radius: var(--pill);
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: border-color 0.12s, color 0.12s;
+}
+.lendly .btn-back:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+.lendly .btn-back svg {
+  width: 16px;
+  height: 16px;
+}
+.lendly .btn-back[hidden] {
+  display: none;
+}
+.lendly .btn-next {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 19px 22px;
+  min-height: 58px;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px -8px rgba(221, 167, 29, 0.75);
+  transition: transform 0.12s, background 0.12s, box-shadow 0.12s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lendly .btn-next {
+    animation: lh-ctaPulse 2.6s ease-in-out infinite;
+  }
+  .lendly .btn-next:hover,
+  .lendly .btn-next:active {
+    animation: none;
+  }
+}
+@keyframes lh-ctaPulse {
+  0%,
+  100% {
+    box-shadow: 0 10px 24px -8px rgba(221, 167, 29, 0.55), 0 0 0 0 rgba(221, 167, 29, 0.45);
+  }
+  50% {
+    box-shadow: 0 12px 26px -8px rgba(221, 167, 29, 0.7), 0 0 0 9px rgba(221, 167, 29, 0);
+  }
+}
+.lendly .btn-next:hover {
+  transform: translateY(-2px);
+  background: #e6b424;
+  box-shadow: 0 16px 32px -10px rgba(221, 167, 29, 0.85);
+}
+.lendly .btn-next:active {
+  transform: translateY(0);
+}
+.lendly .btn-next svg {
+  width: 19px;
+  height: 19px;
+}
+
+.lendly .wiz__fine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-mute);
+  font-weight: 600;
+  text-align: center;
+}
+.lendly .wiz__fine svg {
+  width: 13px;
+  height: 13px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.lendly .done-state {
+  text-align: center;
+  padding: 26px 6px 18px;
+  display: none;
+}
+.lendly .done-state.show {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lendly .done-state.show {
+    animation: lh-stepIn 0.4s ease both;
+  }
+}
+.lendly .done-state .big {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: rgba(21, 120, 77, 0.1);
+  display: grid;
+  place-items: center;
+  color: var(--green);
+}
+.lendly .done-state .big svg {
+  width: 40px;
+  height: 40px;
+}
+.lendly .done-state .spin {
+  width: 64px;
+  height: 64px;
+  margin: 4px auto 22px;
+}
+.lendly .done-state .spin svg {
+  width: 64px;
+  height: 64px;
+}
+.lendly .done-state .spin .ring-t {
+  stroke: var(--border-strong);
+}
+.lendly .done-state .spin .ring-a {
+  stroke: var(--green);
+  stroke-linecap: round;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lendly .done-state .spin svg {
+    animation: lh-spin 0.9s linear infinite;
+  }
+}
+@keyframes lh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lendly .done-state h3 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+}
+.lendly .done-state p {
+  font-size: 15px;
+  color: var(--ink-mute);
+  margin: 0 auto;
+  max-width: 34ch;
+  line-height: 1.55;
+}
+.lendly .done-state .matchrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+.lendly .done-state .matchrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ============================================================ DESKTOP */
+@media (min-width: 880px) {
+  .lendly .hero {
+    padding: 52px 28px 80px;
+  }
+  .lendly .hero__inner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-areas: 'copy form' 'social form' 'fill form';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 56px;
+    align-items: start;
+  }
+  .lendly .hero__copy {
+    grid-area: copy;
+  }
+  .lendly .hero__social {
+    grid-area: social;
+    margin-top: 22px;
+  }
+  .lendly .hero__form {
+    grid-area: form;
+    align-self: start;
+  }
+  .lendly .hero h1 {
+    margin-bottom: 18px;
+  }
+  .lendly .wiz__body {
+    padding: 28px;
+  }
+  .lendly .wiz__head {
+    padding: 24px 28px;
+  }
+}
+@media (max-width: 380px) {
+  .lendly .stepper .lab {
+    font-size: 10px;
+  }
+  .lendly .wiz__head .title {
+    font-size: 19px;
+  }
+}

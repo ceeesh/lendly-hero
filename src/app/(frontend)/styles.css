@@ -1,0 +1,58 @@
+/* Minimal reset — each block controls its own styling. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Simple styling for the fallback "no pages yet" helper screen. */
+.lh-empty {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #eef7f5;
+  color: #003026;
+  font-family: system-ui, sans-serif;
+}
+.lh-empty__card {
+  max-width: 520px;
+  background: #fff;
+  border: 1px solid rgba(12, 42, 28, 0.1);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 24px 70px -28px rgba(12, 42, 28, 0.3);
+}
+.lh-empty__card h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+.lh-empty__card p {
+  color: #4f6f64;
+  line-height: 1.6;
+}
+.lh-empty__card a {
+  display: inline-block;
+  margin-top: 16px;
+  background: #15784d;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
